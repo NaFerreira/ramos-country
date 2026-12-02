@@ -2,7 +2,7 @@
 
 Página única de demonstração dos produtos de couro da Ramos Country: correias (cintos) e capas de celular. Sem preços, sem carrinho e sem checkout. O contato é feito pelo WhatsApp.
 
-**Publicação:** GitHub Pages, em `https://naferreira.github.io/ramos-country/` (o endereço final depende do nome do repositório).
+**Publicação:** GitHub Pages, em `https://naferreira.github.io/carvalhos-country/`.
 
 ## Stack
 
@@ -39,12 +39,11 @@ src/
 ├── images/
 │   ├── Cintos/     fotos das correias
 │   ├── Capas/      fotos das capas
-│   └── logo.png    logo processada (a original é logo.PNG)
+│   └── logo.png    logo já tratada (fundo transparente)
 ├── layouts/Layout.astro
 ├── pages/index.astro
 └── styles/global.css
 public/            favicon, apple-touch-icon e og.jpg
-scripts/           prepare-logo.mjs (recorte da logo e geração dos ícones)
 docs/              design-brief.md e audit-report.md
 ```
 
@@ -53,24 +52,24 @@ docs/              design-brief.md e audit-report.md
 - **WhatsApp:** `src/data/site.ts` (`WHATSAPP_NUMBER` e `WHATSAPP_DISPLAY`).
 - **Produtos:** `src/data/products.ts`. Cada peça tem `name`, `kind`, `family`, `tag`, `description`, `alt` e `images`. As imagens são importadas no topo do arquivo.
 - **Fotos:** coloque os arquivos em `src/images/Cintos/` ou `src/images/Capas/` e importe no `products.ts`.
-- **Logo e ícones:** `node scripts/prepare-logo.mjs` reprocessa `src/images/logo.PNG` e recria `src/images/logo.png`, `public/favicon.png` e `public/apple-touch-icon.png`.
+- **Logo e ícones:** `src/images/logo.png` é a logo já tratada (fundo transparente, 594×297). `public/favicon.png` e `public/apple-touch-icon.png` foram gerados a partir dela.
 - **Textos das seções:** dentro de cada componente em `src/components/`.
 
 Não coloque preços, depoimentos, prazos ou garantias sem confirmar com o cliente.
 
 ## Publicar no GitHub Pages
 
-1. Crie um repositório **público** em `github.com/NaFerreira` com o nome `ramos-country`. Não marque “Add a README”, `.gitignore` nem licença: o repositório precisa nascer vazio.
+1. Crie um repositório **público** em `github.com/NaFerreira` com o nome `carvalhos-country`. Não marque “Add a README”, `.gitignore` nem licença: o repositório precisa nascer vazio.
 2. No terminal, dentro desta pasta:
 
    ```sh
-   git remote add origin https://github.com/NaFerreira/ramos-country.git
+   git remote add origin https://github.com/NaFerreira/carvalhos-country.git
    git push -u origin main
    ```
 
 3. No repositório, abra **Settings → Pages** e escolha **GitHub Actions** em “Build and deployment → Source”.
 4. Abra a aba **Actions**. Se o primeiro deploy falhou porque o Pages ainda não estava ativo, rode de novo: **Deploy to GitHub Pages → Re-run all jobs**.
-5. O endereço fica `https://naferreira.github.io/ramos-country/`. A cada push na `main`, o workflow instala, builda e publica.
+5. O endereço fica `https://naferreira.github.io/carvalhos-country/`. A cada push na `main`, o workflow instala, builda e publica.
 
 O `astro.config.mjs` lê `GITHUB_REPOSITORY` durante o build e configura `site` e `base` sozinho. Para um domínio próprio, defina `SITE` e `BASE_PATH` (por exemplo, `SITE=https://ramoscountry.com.br` e `BASE_PATH=/`) e adicione um `public/CNAME`.
 
