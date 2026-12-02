@@ -1,0 +1,190 @@
+---
+import { getImage } from 'astro:assets';
+import { products } from '../data/products';
+import { WHATSAPP_NUMBER } from '../data/site';
+
+const catalog = await Promise.all(
+  products.map(async (product) => {
+    const images = await Promise.all(
+      product.images.map(async (src, index) => {
+        const image = await getImage({ src, width: 900, format: 'webp', quality: 75 });
+        return {
+          src: image.src,
+          width: image.attributes.width,
+          height: image.attributes.height,
+          alt:
+            product.imageAlts?.[index] ??
+            (index === 0 ? product.alt : `${product.alt} — outra vista`),
+        };
+      }),
+    );
+
+    return {
+      id: product.id,
+      name: product.name,
+      tag: product.tag,
+      description: product.description,
+      images,
+    };
+  }),
+);
+---
+
+<script type="application/json" id="catalog-data" set:html={JSON.stringify(catalog)} />
+
+<dialog
+  id="product-dialog"
+  aria-labelledby="pd-name"
+  data-wa={WHATSAPP_NUMBER}
+  class="m-auto w-[min(64rem,calc(100vw-2rem))] max-h-[90svh] overflow-y-auto rounded-lg bg-bg p-0 text-ink"
+>
+  <div class="grid md:grid-cols-2">
+    <div class="bg-surface">
+      <img
+        id="pd-image"
+        src=""
+        alt=""
+        width="1100"
+        height="1467"
+        class="aspect-[3/4] w-full object-cover"
+      />
+    </div>
+
+    <div class="relative flex flex-col p-6 pt-14 md:p-10 md:pt-14">
+      <button
+        id="pd-close"
+        type="button"
+        class="absolute right-3 top-3 grid h-11 w-11 place-items-center rounded-full text-ink transition-colors hover:bg-ink/5"
+      >
+        <span class="sr-only">Fechar detalhes</span>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.4" />
+        </svg>
+      </button>
+
+      <p id="pd-tag" class="text-[12px] uppercase tracking-[0.16em] text-accent"></p>
+      <h2 id="pd-name" class="mt-3 text-[32px] leading-[1.02] md:text-[40px]"></h2>
+      <p id="pd-desc" class="mt-4 text-[16px] leading-relaxed text-muted"></p>
+
+      <div id="pd-thumbs" class="mt-6 flex gap-2"></div>
+
+      <div class="mt-auto pt-8">
+        <a
+          id="pd-wa"
+          href="#"
+          target="_blank"
+          rel="noopener"
+          class="btn btn--accent w-full"
+        >
+          Falar no WhatsApp
+        </a>
+        <p class="mt-3 text-[13px] leading-relaxed text-muted">
+          Medidas, cores e disponibilidade a gente combina no WhatsApp.
+        </p>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  type CatalogImage = {
+    src: string;
+    width: number;
+    height: number;
+    alt: string;
+  };
+
+  type CatalogItem = {
+    id: string;
+    name: string;
+    tag: string;
+    description: string;
+    images: CatalogImage[];
+  };
+
+  const dataElement = document.getElementById('catalog-data');
+  const dialog = document.getElementById('product-dialog') as HTMLDialogElement | null;
+
+  const catalog: CatalogItem[] = dataElement?.textContent
+    ? (JSON.parse(dataElement.textContent) as CatalogItem[])
+    : [];
+  const byId = new Map(catalog.map((item) => [item.id, item]));
+
+  const image = document.getElementById('pd-image') as HTMLImageElement | null;
+  const name = document.getElementById('pd-name');
+  const tag = document.getElementById('pd-tag');
+  const description = document.getElementById('pd-desc');
+  const thumbs = document.getElementById('pd-thumbs');
+  const whatsapp = document.getElementById('pd-wa') as HTMLAnchorElement | null;
+  const closeButton = document.getElementById('pd-close');
+
+  let lastTrigger: HTMLElement | null = null;
+
+  const showImage = (item: CatalogItem, index: number) => {
+    const picture = item.images[index];
+    if (!picture || !image) return;
+
+    image.src = picture.src;
+    image.alt = picture.alt;
+    image.width = picture.width;
+    image.height = picture.height;
+
+    thumbs?.querySelectorAll('button').forEach((button, buttonIndex) => {
+      button.setAttribute('aria-pressed', String(buttonIndex === index));
+    });
+  };
+
+  const openProduct = (id: string, trigger: HTMLElement) => {
+    const item = byId.get(id);
+    if (!item || !dialog) return;
+
+    lastTrigger = trigger;
+    name!.textContent = item.name;
+    tag!.textContent = item.tag;
+    description!.textContent = item.description;
+
+    if (whatsapp) {
+      const message = `Olá! Vi a ${item.name} no site e queria saber mais.`;
+      const number = dialog.dataset.wa ?? '';
+      whatsapp.href = `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+    }
+
+    if (thumbs) {
+      thumbs.innerHTML = '';
+      if (item.images.length > 1) {
+        item.images.forEach((picture, index) => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.setAttribute('aria-pressed', String(index === 0));
+          button.className =
+            'h-16 w-12 overflow-hidden border border-transparent opacity-70 transition-opacity aria-pressed:border-ink aria-pressed:opacity-100';
+          button.innerHTML = `<img src="${picture.src}" alt="" width="48" height="64" class="h-full w-full object-cover" loading="lazy" />`;
+          button.addEventListener('click', () => showImage(item, index));
+          thumbs.append(button);
+        });
+      }
+    }
+
+    showImage(item, 0);
+    dialog.showModal();
+  };
+
+  document.addEventListener('click', (event) => {
+    const link = (event.target as HTMLElement | null)?.closest<HTMLElement>('[data-product]');
+    if (!link) return;
+    if (event instanceof MouseEvent && (event.metaKey || event.ctrlKey || event.shiftKey)) return;
+
+    event.preventDefault();
+    openProduct(link.dataset.product ?? '', link);
+  });
+
+  closeButton?.addEventListener('click', () => dialog?.close());
+
+  dialog?.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+
+  dialog?.addEventListener('close', () => {
+    lastTrigger?.focus();
+  });
+</script>

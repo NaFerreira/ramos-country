@@ -1,0 +1,101 @@
+---
+import { Image } from 'astro:assets';
+import { belts } from '../data/products';
+
+const filters = [
+  { id: 'todas', label: 'Todas' },
+  { id: 'arabesco', label: 'Arabesco' },
+  { id: 'balaiado', label: 'Balaiado' },
+  { id: 'medalhao', label: 'Medalhão' },
+  { id: 'lisa', label: 'Lisa' },
+  { id: 'muladeiro', label: 'Muladeiro' },
+  { id: 'infantil', label: 'Infantil' },
+];
+---
+
+<section id="colecao" class="scroll-mt-24 py-20 md:py-28">
+  <div class="wrap">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <div>
+        <h2 class="text-[36px] leading-none md:text-[52px]">A coleção</h2>
+        <p class="mt-3 max-w-[34rem] text-[17px] leading-relaxed text-muted">
+          Uma foto de cada modelo. Toque na peça para ver as outras vistas e os detalhes.
+        </p>
+      </div>
+      <p id="catalog-count" class="text-[14px] text-muted" aria-live="polite">
+        {belts.length} peças
+      </p>
+    </div>
+
+    <div data-filters hidden class="mt-8 flex flex-wrap gap-2">
+      {
+        filters.map((filter, index) => (
+          <button
+            type="button"
+            class="chip"
+            data-filter={filter.id}
+            aria-pressed={index === 0 ? 'true' : 'false'}
+          >
+            {filter.label}
+          </button>
+        ))
+      }
+    </div>
+
+    <ul class="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 md:gap-x-6 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-14">
+      {
+        belts.map((product) => (
+          <li data-family={product.family}>
+            <a href={product.images[0].src} data-product={product.id} class="group block">
+              <div class="overflow-hidden bg-surface">
+                <Image
+                  src={product.images[0]}
+                  alt={product.alt}
+                  widths={[320, 480, 720, 960]}
+                  sizes="(min-width: 1024px) 30vw, 45vw"
+                  format="webp"
+                  quality={72}
+                  loading="lazy"
+                  class="aspect-[4/3] h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+              </div>
+              <h3 class="mt-3 text-[18px] leading-snug md:text-[20px]">{product.name}</h3>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<script>
+  const filterButtons = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('[data-filter]'),
+  );
+  const filterBar = document.querySelector<HTMLElement>('[data-filters]');
+  const tiles = Array.from(document.querySelectorAll<HTMLElement>('[data-family]'));
+  const count = document.getElementById('catalog-count');
+
+  if (filterButtons.length && tiles.length) {
+    filterBar?.removeAttribute('hidden');
+
+    filterButtons.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        filterButtons.forEach((other) =>
+          other.setAttribute('aria-pressed', String(other === chip)),
+        );
+
+        const value = chip.dataset.filter ?? 'todas';
+        let visible = 0;
+
+        tiles.forEach((tile) => {
+          const show = value === 'todas' || tile.dataset.family === value;
+          tile.hidden = !show;
+          if (show) visible += 1;
+        });
+
+        if (count) count.textContent = `${visible} ${visible === 1 ? 'peça' : 'peças'}`;
+      });
+    });
+  }
+</script>

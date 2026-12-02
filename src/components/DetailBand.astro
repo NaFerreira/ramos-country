@@ -1,0 +1,34 @@
+---
+import { Image } from 'astro:assets';
+import { bandPhoto } from '../data/products';
+---
+
+<section class="bg-inv-bg text-inv-ink">
+  <div class="grid lg:grid-cols-12">
+    <div class="flex items-center px-5 py-16 md:px-8 lg:col-span-5 lg:px-12 lg:py-28">
+      <div class="max-w-[30rem]">
+        <p class="text-[12px] uppercase tracking-[0.18em] text-inv-muted">Acabamento</p>
+        <h2 class="mt-4 text-[36px] leading-[1.02] md:text-[52px]">
+          O detalhe que muda a peça
+        </h2>
+        <p class="mt-5 text-[17px] leading-relaxed text-inv-muted">
+          A fivela trabalhada e a gravação que segue até a ponta. O acabamento aparece de
+          perto.
+        </p>
+      </div>
+    </div>
+
+    <div class="relative min-h-[380px] lg:col-span-7 lg:min-h-[580px]">
+      <Image
+        src={bandPhoto}
+        alt="Correia preta com gravação e fivela prateada trabalhada, vista de perto"
+        widths={[720, 960, 1280, 1600]}
+        sizes="(min-width: 1024px) 58vw, 100vw"
+        format="webp"
+        quality={75}
+        loading="lazy"
+        class="absolute inset-0 h-full w-full object-cover object-[50%_46%]"
+      />
+    </div>
+  </div>
+</section>

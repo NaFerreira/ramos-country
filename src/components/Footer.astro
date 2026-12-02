@@ -1,0 +1,72 @@
+---
+import logo from '../images/logo.png';
+import { WHATSAPP_DEFAULT, WHATSAPP_DISPLAY } from '../data/site';
+
+const year = new Date().getFullYear();
+const links = [
+  { href: '#colecao', label: 'Coleção' },
+  { href: '#gravacao', label: 'Gravação' },
+  { href: '#capas', label: 'Capas' },
+];
+---
+
+<footer id="contato" class="bg-inv-bg text-inv-ink">
+  <div class="wrap pb-28 pt-20 md:pt-28 lg:pb-10">
+    <div class="grid gap-10 border-b border-inv-ink/15 pb-14 lg:grid-cols-12 lg:items-end">
+      <div class="lg:col-span-8">
+        <h2 class="text-[36px] leading-[1.02] md:text-[56px]">
+          Escolha o modelo. O resto a gente conversa.
+        </h2>
+      </div>
+      <div class="lg:col-span-4 lg:text-right">
+        <a href={WHATSAPP_DEFAULT} target="_blank" rel="noopener" class="btn bg-bg text-ink">
+          Falar no WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <div class="grid gap-10 py-12 md:grid-cols-3">
+      <div>
+        <img
+          src={logo.src}
+          alt="Ramos Country"
+          width={logo.width}
+          height={logo.height}
+          class="h-24 w-auto [filter:brightness(0)_invert(1)]"
+          loading="lazy"
+        />
+      </div>
+
+      <div>
+        <p class="text-[11px] uppercase tracking-[0.16em] text-inv-muted">Contato</p>
+        <a
+          href={WHATSAPP_DEFAULT}
+          target="_blank"
+          rel="noopener"
+          class="mt-3 inline-block text-[17px] underline decoration-inv-ink/30 underline-offset-4 hover:decoration-inv-ink"
+        >
+          {WHATSAPP_DISPLAY}
+        </a>
+        <p class="mt-2 text-[14px] text-inv-muted">Atendimento pelo WhatsApp.</p>
+      </div>
+
+      <nav aria-label="Rodapé" class="flex flex-col gap-2 md:items-end">
+        {
+          links.map((link) => (
+            <a
+              href={link.href}
+              class="text-[15px] text-inv-muted transition-colors hover:text-inv-ink"
+            >
+              {link.label}
+            </a>
+          ))
+        }
+      </nav>
+    </div>
+
+    <div class="flex flex-col gap-2 border-t border-inv-ink/15 pt-6 text-[13px] text-inv-muted md:flex-row md:items-center md:justify-between">
+      <p>© {year} Ramos Country</p>
+      <p>Couro gravado e costurado.</p>
+    </div>
+  </div>
+</footer>
