@@ -59,17 +59,28 @@ Não coloque preços, depoimentos, prazos ou garantias sem confirmar com o clien
 
 ## Publicar no GitHub Pages
 
-1. Crie um repositório **público** em `github.com/NaFerreira` com o nome `carvalhos-country`. Não marque “Add a README”, `.gitignore` nem licença: o repositório precisa nascer vazio.
-2. No terminal, dentro desta pasta:
+O site é publicado a partir do branch **`gh-pages`**. O workflow `.github/workflows/deploy.yml` roda `npm run build` a cada push na `main` e envia o `dist/` para esse branch.
 
-   ```sh
-   git remote add origin https://github.com/NaFerreira/carvalhos-country.git
-   git push -u origin main
-   ```
+Configuração (uma vez só, no repositório):
 
-3. No repositório, abra **Settings → Pages** e escolha **GitHub Actions** em “Build and deployment → Source”.
-4. Abra a aba **Actions**. Se o primeiro deploy falhou porque o Pages ainda não estava ativo, rode de novo: **Deploy to GitHub Pages → Re-run all jobs**.
-5. O endereço fica `https://naferreira.github.io/carvalhos-country/`. A cada push na `main`, o workflow instala, builda e publica.
+1. Abra `https://github.com/NaFerreira/carvalhos-country/settings/pages`.
+2. Em **Source**, escolha **Deploy from a branch**.
+3. Branch **`gh-pages`**, pasta **`/ (root)`** → **Save**.
+
+O endereço fica `https://naferreira.github.io/carvalhos-country/`.
+
+Para publicar manualmente, sem passar pelo GitHub Actions (por exemplo se o Actions estiver fora do ar):
+
+```sh
+npm run build
+cd dist
+git init -q -b gh-pages
+git add -A
+git commit -m "Deploy manual"
+git push -f https://github.com/NaFerreira/carvalhos-country.git gh-pages
+```
+
+O arquivo `dist/.nojekyll` é obrigatório: sem ele o Jekyll do GitHub Pages ignora a pasta `_astro` e o site fica sem CSS e sem imagens.
 
 O `astro.config.mjs` lê `GITHUB_REPOSITORY` durante o build e configura `site` e `base` sozinho. Para um domínio próprio, defina `SITE` e `BASE_PATH` (por exemplo, `SITE=https://ramoscountry.com.br` e `BASE_PATH=/`) e adicione um `public/CNAME`.
 
