@@ -12,23 +12,27 @@ import { bandPhoto } from '../data/products';
           O detalhe que muda a peça
         </h2>
         <p class="mt-5 text-[17px] leading-relaxed text-inv-muted">
-          A fivela trabalhada e a gravação que segue até a ponta. O acabamento aparece de
-          perto.
+          Fivela niquelada trabalhada com clicheria de qualidade e costura de primeira
+          qualidade.
         </p>
       </div>
     </div>
 
     <div class="relative min-h-[380px] lg:col-span-7 lg:min-h-[580px]">
-      <Image
-        src={bandPhoto}
-        alt="Correia preta com gravação e fivela prateada trabalhada, vista de perto"
-        widths={[720, 960, 1280, 1600]}
-        sizes="(min-width: 1024px) 58vw, 100vw"
-        format="webp"
-        quality={75}
-        loading="lazy"
-        class="absolute inset-0 h-full w-full object-cover object-[50%_46%]"
-      />
+      <div class="absolute inset-0 p-6 md:p-10 lg:p-14">
+        <div class="h-full w-full bg-bg">
+          <Image
+            src={bandPhoto}
+            alt="Correia preta com gravação e fivela prateada trabalhada, vista de perto"
+            widths={[720, 960, 1280, 1600]}
+            sizes="(min-width: 1024px) 58vw, 100vw"
+            format="webp"
+            quality={75}
+            loading="lazy"
+            class="h-full w-full object-cover object-[50%_46%] mix-blend-multiply"
+          />
+        </div>
+      </div>
     </div>
   </div>
 </section>

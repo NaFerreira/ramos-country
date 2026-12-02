@@ -1,6 +1,8 @@
 # build output
 dist/
 
+shots/
+
 # generated types
 .astro/
 
@@ -23,6 +25,9 @@ pnpm-debug.log*
 
 # ferramentas de design
 .taste-skill/
+
+# backup local das fotos originais (as versões antigas ficam no histórico do Git)
+assets/fotos-originais/
 
 # instruções locais do agente (não publicar)
 /AGENTS.md

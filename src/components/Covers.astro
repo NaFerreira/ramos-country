@@ -3,19 +3,18 @@ import { Image } from 'astro:assets';
 import { covers } from '../data/products';
 
 const lines: Record<string, string> = {
-  'capa-simples': 'Aba e botão de pressão.',
+  'capa-simples': 'Aba e passante.',
   'capa-campeira': 'Campeira com faca inclusa.',
-  'capa-bainha': 'Bainha na frente, sem canivete.',
+  'capa-bainha': 'A Capa Canguru não acompanha canivete.',
 };
 ---
 
 <section id="capas" class="scroll-mt-24 py-20 md:py-28">
   <div class="wrap">
     <div class="max-w-[38rem]">
-      <h2 class="text-[36px] leading-none md:text-[52px]">Três capas, três usos</h2>
+      <h2 class="text-[36px] leading-none md:text-[52px]">Capas de Celular</h2>
       <p class="mt-3 text-[17px] leading-relaxed text-muted">
-        A mesma capa de celular em três versões: simples, com campeira e faca, ou com
-        bainha vazia. Todas com botão de pressão e forro.
+        Simples, campeira com faca e canguru, todas em couro gravado.
       </p>
     </div>
 
@@ -33,7 +32,7 @@ const lines: Record<string, string> = {
                   format="webp"
                   quality={72}
                   loading="lazy"
-                  class="aspect-[4/5] h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  class="aspect-[4/5] h-full w-full object-cover mix-blend-multiply transition-transform duration-500 group-hover:scale-[1.03]"
                 />
               </div>
               <div class="mt-3 flex items-baseline justify-between gap-4">

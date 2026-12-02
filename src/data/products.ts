@@ -177,8 +177,8 @@ export const products: Product[] = [
     name: 'Capa Celular Simples',
     kind: 'capa',
     tag: 'Capa · simples',
-    description: 'Capa com aba e botão de pressão, gravação corrida no corpo.',
-    alt: 'Capas de celular simples em couro gravado, com aba e botão de pressão',
+    description: 'Capa com aba e passante, gravação corrida no corpo.',
+    alt: 'Capas de celular simples em couro gravado, com aba e passante',
     images: [capaSimples],
   },
   {
@@ -192,11 +192,11 @@ export const products: Product[] = [
   },
   {
     id: 'capa-bainha',
-    name: 'Capa Celular com Bainha',
+    name: 'Capa Celular Canguru',
     kind: 'capa',
-    tag: 'Capa · bainha',
-    description: 'Capa com bainha na frente, sem canivete, fechada por botão de pressão.',
-    alt: 'Capas de celular com bainha na frente, em couro gravado e forro vermelho',
+    tag: 'Capa · canguru',
+    description: 'A Capa Canguru não acompanha canivete, fechada por botão de pressão.',
+    alt: 'Capa de celular Canguru, com bainha na frente, em couro gravado e forro vermelho',
     images: [capaCanguru],
   },
 ];
