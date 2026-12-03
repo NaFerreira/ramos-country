@@ -1,7 +1,7 @@
 ---
 import { getImage } from 'astro:assets';
 import { products } from '../data/products';
-import { WHATSAPP_NUMBER } from '../data/site';
+import { WHATSAPP_DEFAULT, WHATSAPP_NUMBER } from '../data/site';
 
 const catalog = await Promise.all(
   products.map(async (product) => {
@@ -70,9 +70,9 @@ const catalog = await Promise.all(
       <div class="mt-auto pt-8">
         <a
           id="pd-wa"
-          href="#"
+          href={WHATSAPP_DEFAULT}
           target="_blank"
-          rel="noopener"
+          rel="noopener noreferrer"
           class="btn btn--accent w-full"
         >
           Falar no WhatsApp

@@ -1,0 +1,102 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile, access } from 'node:fs/promises';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const dist = join(root, 'dist');
+const BASE = '/ramos-country/';
+
+const html = await readFile(join(dist, 'index.html'), 'utf8');
+
+const tagsOf = (name) =>
+  [...html.matchAll(new RegExp(`<${name}\\b[^>]*>`, 'gi'))].map((m) => m[0]);
+
+const attrOf = (tag, name) => {
+  const match = tag.match(new RegExp(`\\s${name}="([^"]*)"`, 'i'));
+  return match ? match[1] : null;
+};
+
+const exists = async (path) => {
+  try {
+    await access(path);
+    return true;
+  } catch {
+    return false;
+  }
+};
+
+const localPathOf = (url) => {
+  const clean = url.split('#')[0].split('?')[0];
+  const relative = clean.slice(BASE.length);
+  return join(dist, relative === '' || relative.endsWith('/') ? `${relative}index.html` : relative);
+};
+
+const anchors = tagsOf('a');
+const images = tagsOf('img');
+const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
+
+test('o build gerou a página inicial', async () => {
+  assert.ok(await exists(join(dist, 'index.html')));
+});
+
+test('nenhum link tem href vazio ou apenas "#"', () => {
+  for (const tag of anchors) {
+    const href = attrOf(tag, 'href');
+    assert.ok(href !== null, `link sem href: ${tag}`);
+    assert.ok(href.trim() !== '' && href.trim() !== '#', `href inválido: ${tag}`);
+  }
+});
+
+test('todas as âncoras internas apontam para um id existente', () => {
+  for (const tag of anchors) {
+    const href = attrOf(tag, 'href');
+    if (!href.startsWith('#')) continue;
+    assert.ok(ids.has(href.slice(1)), `âncora sem destino: ${href}`);
+  }
+});
+
+test('links internos do site apontam para arquivos existentes', async () => {
+  for (const tag of anchors) {
+    const href = attrOf(tag, 'href');
+    if (!href.startsWith(BASE)) continue;
+    assert.ok(await exists(localPathOf(href)), `arquivo não encontrado: ${href}`);
+  }
+});
+
+test('links que abrem em nova aba têm rel="noopener noreferrer"', () => {
+  for (const tag of anchors) {
+    if (attrOf(tag, 'target') !== '_blank') continue;
+    const rel = (attrOf(tag, 'rel') ?? '').split(/\s+/);
+    assert.ok(rel.includes('noopener'), `falta noopener: ${tag}`);
+    assert.ok(rel.includes('noreferrer'), `falta noreferrer: ${tag}`);
+  }
+});
+
+test('links de WhatsApp têm número válido', () => {
+  const whatsapp = anchors
+    .map((tag) => attrOf(tag, 'href'))
+    .filter((href) => href.includes('wa.me/'));
+  assert.ok(whatsapp.length > 0, 'nenhum link de WhatsApp encontrado');
+  for (const href of whatsapp) {
+    assert.match(href, /wa\.me\/\d{12,13}\?text=/, `link de WhatsApp malformado: ${href}`);
+  }
+});
+
+test('todas as imagens têm src e atributo alt', async () => {
+  for (const tag of images) {
+    if (tag.includes('id="pd-image"')) continue;
+    const src = attrOf(tag, 'src');
+    assert.ok(src && src.trim() !== '', `imagem sem src: ${tag}`);
+    assert.ok(attrOf(tag, 'alt') !== null, `imagem sem alt: ${src}`);
+  }
+});
+
+test('todas as imagens do site existem no build', async () => {
+  for (const tag of images) {
+    const src = attrOf(tag, 'src');
+    if (!src || !src.startsWith(BASE)) continue;
+    assert.ok(await exists(localPathOf(src)), `imagem não encontrada: ${src}`);
+  }
+});

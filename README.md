@@ -8,7 +8,6 @@ Página única de demonstração dos produtos de couro da Ramos Country: correia
 
 - Astro 7.4.13
 - Tailwind CSS 4.3.5 (plugin `@tailwindcss/vite`)
-- React 19.3.1 (instalado para a stack; a página ainda não usa ilhas React)
 - HTML, CSS e JavaScript puro
 - Fontes: EB Garamond e Jost (Google Fonts)
 
@@ -27,6 +26,7 @@ Abre em `http://localhost:4321`.
 | `npm run dev` | sobe o servidor local em `localhost:4321` |
 | `npm run build` | gera o site final em `dist/` |
 | `npm run preview` | serve o `dist/` localmente |
+| `node --test tests/` | roda os testes do site (rode depois do `npm run build`) |
 
 ## Estrutura
 

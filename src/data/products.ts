@@ -1,13 +1,10 @@
 import type { ImageMetadata } from 'astro';
 
 import belt1 from '../images/Cintos/1.jpg';
-import belt2 from '../images/Cintos/2.jpg';
-import belt3 from '../images/Cintos/3.jpg';
 import belt4 from '../images/Cintos/4.jpg';
 import belt4b from '../images/Cintos/4 B.jpg';
 import belt5 from '../images/Cintos/5.jpg';
 import belt5b from '../images/Cintos/5 B.jpg';
-import belt6 from '../images/Cintos/6.jpg';
 import belt6b from '../images/Cintos/6 B.jpg';
 import belt7 from '../images/Cintos/7.jpg';
 import belt8 from '../images/Cintos/8.jpg';
@@ -16,7 +13,6 @@ import belt10 from '../images/Cintos/10.jpg';
 import belt11 from '../images/Cintos/11.jpg';
 import belt12 from '../images/Cintos/12.jpg';
 import belt1787 from '../images/Cintos/IMG_1787.jpg';
-import belt1789 from '../images/Cintos/IMG_1789.jpg';
 import belt1790 from '../images/Cintos/IMG_1790.jpg';
 import belt1793 from '../images/Cintos/IMG_1793.jpg';
 import belt1798 from '../images/Cintos/IMG_1798.jpg';
@@ -24,10 +20,6 @@ import belt1802 from '../images/Cintos/IMG_1802.jpg';
 import capaSimples from '../images/Capas/capa_simples.jpg';
 import capaCampeira from '../images/Capas/capa_campeira.jpg';
 import capaCanguru from '../images/Capas/capa_canguru.jpg';
-
-export const heroPhoto = belt2;
-export const engravingPhotos = { main: belt1789, detail: belt3 };
-export const bandPhoto = belt6;
 
 export type Family = 'arabesco' | 'balaiado' | 'medalhao' | 'lisa' | 'muladeiro' | 'infantil';
 export type Kind = 'correia' | 'capa';
