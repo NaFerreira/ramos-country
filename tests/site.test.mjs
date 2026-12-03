@@ -51,6 +51,21 @@ test('assets apontam para a raiz do domínio, sem o nome do repositório', () =>
   assert.ok(!html.includes('/ramos-country/'), 'referência antiga a /ramos-country/ no HTML');
 });
 
+test('cada peça mostra só as próprias fotos no modal', async () => {
+  const match = html.match(/<script type="application\/json" id="catalog-data">([\s\S]*?)<\/script>/);
+  assert.ok(match, 'dados do catálogo não encontrados');
+  const catalog = JSON.parse(match[1]);
+  const byId = Object.fromEntries(catalog.map((item) => [item.id, item]));
+
+  const pbr = byId['medalhado-pbr'].images.map((i) => i.src);
+  const lisa = byId['lisa'].images.map((i) => i.src);
+  assert.ok(
+    pbr.every((src) => !lisa.includes(src)),
+    'Medalhado PBR e Correia 3,8 Lisa compartilham uma foto',
+  );
+  assert.ok(lisa.length >= 1 && pbr.length >= 1);
+});
+
 test('catálogo tem a categoria Largos e os três modelos largos', () => {
   assert.ok(html.includes('data-filter="largo"'), 'filtro Largos não foi gerado');
   assert.equal((html.match(/data-large="true"/g) ?? []).length, 3, 'esperava 3 modelos largos');

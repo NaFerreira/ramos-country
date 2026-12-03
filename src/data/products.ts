@@ -90,7 +90,7 @@ export const products: Product[] = [
     description:
       'Faixa gravada com as letras PBR e trama em losango, fivela prateada trabalhada.',
     alt: 'Correia Medalhado Despontado PBR, com as letras PBR gravadas no couro',
-    images: [belt4, belt1798],
+    images: [belt4, belt1793],
   },
   {
     id: 'placas',
@@ -162,7 +162,7 @@ export const products: Product[] = [
     tag: 'Correia · 3,8 cm',
     description: 'Correia lisa de 3,8 cm, em couro marrom escuro ou preto.',
     alt: 'Correia 3,8 Lisa em couro, com fivela prateada',
-    images: [belt12, belt1793],
+    images: [belt12, belt1798],
     imageAlts: [
       'Correia 3,8 Lisa em couro marrom escuro, com fivela prateada',
       'Correia 3,8 Lisa em couro preto, com fivela prateada',
