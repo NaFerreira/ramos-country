@@ -8,6 +8,7 @@ const filters = [
   { id: 'balaiado', label: 'Balaiado' },
   { id: 'medalhao', label: 'Medalhão' },
   { id: 'lisa', label: 'Lisa' },
+  { id: 'largo', label: 'Largos' },
   { id: 'muladeiro', label: 'Muladeiro' },
   { id: 'infantil', label: 'Infantil' },
 ];
@@ -49,7 +50,7 @@ const childSizes = [60, 65, 70, 75, 80];
     <ul class="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 md:gap-x-6 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-14">
       {
         belts.map((product) => (
-          <li data-family={product.family}>
+          <li data-family={product.family} data-large={product.large ? 'true' : undefined}>
             <a href={product.images[0].src} data-product={product.id} class="group block text-center">
               <div class="overflow-hidden bg-surface">
                 <Image
@@ -263,7 +264,9 @@ const childSizes = [60, 65, 70, 75, 80];
         let visible = 0;
 
         tiles.forEach((tile) => {
-          const show = value === 'todas' || tile.dataset.family === value;
+          const show =
+            value === 'todas' ||
+            (value === 'largo' ? tile.dataset.large === 'true' : tile.dataset.family === value);
           tile.hidden = !show;
           if (show) visible += 1;
         });

@@ -29,6 +29,7 @@ export type Product = {
   name: string;
   kind: Kind;
   family?: Family;
+  large?: boolean;
   tag: string;
   description: string;
   alt: string;
@@ -50,13 +51,14 @@ export const products: Product[] = [
   },
   {
     id: 'arabesco-preta',
-    name: 'Correia 3,8 Arabesco Preta',
+    name: 'Correia Larga Preta',
     kind: 'correia',
     family: 'arabesco',
-    tag: 'Correia · 3,8 cm',
+    large: true,
+    tag: 'Correia · 4,5 cm',
     description:
-      'A mesma gravação floral em couro preto, com costura clara e fivela prateada.',
-    alt: 'Correia 3,8 Arabesco Preta em couro preto, com gravação floral e fivela prateada',
+      'Gravação floral em couro preto, com costura clara e fivela prateada.',
+    alt: 'Correia larga preta em couro, com gravação floral e fivela prateada',
     images: [belt1787, belt1802],
   },
   {
@@ -92,12 +94,13 @@ export const products: Product[] = [
   },
   {
     id: 'placas',
-    name: 'Correia 3,8 com Placas',
+    name: 'Cinto Largo com Placas',
     kind: 'correia',
     family: 'medalhao',
-    tag: 'Correia · 3,8 cm',
+    large: true,
+    tag: 'Cinto · 4,5 cm',
     description: 'Gravação em setas, com duas placas metálicas em formato de losango.',
-    alt: 'Correia 3,8 com Placas, gravação em setas e placas metálicas em losango',
+    alt: 'Cinto largo com placas metálicas em losango e gravação em setas',
     images: [belt4b],
   },
   {
@@ -115,8 +118,9 @@ export const products: Product[] = [
     name: 'Largo Arabesco Duas Costuras',
     kind: 'correia',
     family: 'arabesco',
-    tag: 'Correia · largo',
-    description: 'Modelo largo, arabesco corrido e duas costuras.',
+    large: true,
+    tag: 'Correia · 4,5 cm',
+    description: 'Modelo largo de 4,5 cm, arabesco corrido e duas costuras.',
     alt: 'Correia larga com arabesco gravado e duas costuras',
     images: [belt7],
   },

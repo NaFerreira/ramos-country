@@ -89,7 +89,6 @@ O `astro.config.mjs` já define `site` e `base` para o domínio próprio. Se pre
 
 ## Pendências de conteúdo
 
-- Confirmar os nomes comerciais (o nome “Correia 3,8 com Placas” é descritivo).
 - Confirmar se a costura é manual (hoje o texto diz apenas “costura aparente”).
 - Decidir sobre o aviso de demonstração no rodapé.
 

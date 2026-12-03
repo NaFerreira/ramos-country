@@ -51,6 +51,16 @@ test('assets apontam para a raiz do domínio, sem o nome do repositório', () =>
   assert.ok(!html.includes('/ramos-country/'), 'referência antiga a /ramos-country/ no HTML');
 });
 
+test('catálogo tem a categoria Largos e os três modelos largos', () => {
+  assert.ok(html.includes('data-filter="largo"'), 'filtro Largos não foi gerado');
+  assert.equal((html.match(/data-large="true"/g) ?? []).length, 3, 'esperava 3 modelos largos');
+  assert.ok(html.includes('Correia Larga Preta'));
+  assert.ok(html.includes('Cinto Largo com Placas'));
+  assert.ok(html.includes('Largo Arabesco Duas Costuras'));
+  assert.ok(!html.includes('Correia 3,8 Arabesco Preta'), 'nome antigo ainda aparece');
+  assert.ok(!html.includes('Correia 3,8 com Placas'), 'nome antigo ainda aparece');
+});
+
 test('nenhum link tem href vazio ou apenas "#"', () => {
   for (const tag of anchors) {
     const href = attrOf(tag, 'href');
