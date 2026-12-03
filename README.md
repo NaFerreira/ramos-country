@@ -2,7 +2,7 @@
 
 Página única de demonstração dos produtos de couro da Ramos Country: correias (cintos) e capas de celular. Sem preços, sem carrinho e sem checkout. O contato é feito pelo WhatsApp.
 
-**Publicação:** GitHub Pages, em `https://naferreira.github.io/carvalhos-country/`.
+**Publicação:** GitHub Pages, no domínio próprio `https://www.ramoscountry.com.br/`.
 
 ## Stack
 
@@ -63,11 +63,14 @@ O site é publicado a partir do branch **`gh-pages`**. O workflow `.github/workf
 
 Configuração (uma vez só, no repositório):
 
-1. Abra `https://github.com/NaFerreira/carvalhos-country/settings/pages`.
+1. Abra `https://github.com/NaFerreira/ramos-country/settings/pages`.
 2. Em **Source**, escolha **Deploy from a branch**.
 3. Branch **`gh-pages`**, pasta **`/ (root)`** → **Save**.
+4. Em **Custom domain**, use `www.ramoscountry.com.br` e marque **Enforce HTTPS**.
 
-O endereço fica `https://naferreira.github.io/carvalhos-country/`.
+O endereço fica `https://www.ramoscountry.com.br/`.
+
+Como o site usa domínio próprio, ele é servido na raiz `/`. Por isso o `astro.config.mjs` usa `base: '/'`. O arquivo `public/CNAME` mantém o domínio no branch de publicação a cada deploy.
 
 Para publicar manualmente, sem passar pelo GitHub Actions (por exemplo se o Actions estiver fora do ar):
 
@@ -77,12 +80,12 @@ cd dist
 git init -q -b gh-pages
 git add -A
 git commit -m "Deploy manual"
-git push -f https://github.com/NaFerreira/carvalhos-country.git gh-pages
+git push -f https://github.com/NaFerreira/ramos-country.git gh-pages
 ```
 
 O arquivo `dist/.nojekyll` é obrigatório: sem ele o Jekyll do GitHub Pages ignora a pasta `_astro` e o site fica sem CSS e sem imagens.
 
-O `astro.config.mjs` lê `GITHUB_REPOSITORY` durante o build e configura `site` e `base` sozinho. Para um domínio próprio, defina `SITE` e `BASE_PATH` (por exemplo, `SITE=https://ramoscountry.com.br` e `BASE_PATH=/`) e adicione um `public/CNAME`.
+O `astro.config.mjs` já define `site` e `base` para o domínio próprio. Se precisar publicar em outro endereço, defina `SITE` e `BASE_PATH` no build (por exemplo, `SITE=https://naferreira.github.io` e `BASE_PATH=/ramos-country/`).
 
 ## Pendências de conteúdo
 

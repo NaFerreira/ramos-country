@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
-const BASE = '/ramos-country/';
+const BASE = '/';
 
 const html = await readFile(join(dist, 'index.html'), 'utf8');
 
@@ -28,7 +28,7 @@ const exists = async (path) => {
 };
 
 const localPathOf = (url) => {
-  const clean = url.split('#')[0].split('?')[0];
+  const clean = decodeURIComponent(url.split('#')[0].split('?')[0]);
   const relative = clean.slice(BASE.length);
   return join(dist, relative === '' || relative.endsWith('/') ? `${relative}index.html` : relative);
 };
@@ -39,6 +39,16 @@ const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
 
 test('o build gerou a página inicial', async () => {
   assert.ok(await exists(join(dist, 'index.html')));
+});
+
+test('o CNAME do domínio próprio vai para o build', async () => {
+  const cname = await readFile(join(dist, 'CNAME'), 'utf8');
+  assert.equal(cname.trim(), 'www.ramoscountry.com.br');
+});
+
+test('assets apontam para a raiz do domínio, sem o nome do repositório', () => {
+  assert.ok(html.includes('href="/_astro/'), 'CSS não está apontando para /_astro/');
+  assert.ok(!html.includes('/ramos-country/'), 'referência antiga a /ramos-country/ no HTML');
 });
 
 test('nenhum link tem href vazio ou apenas "#"', () => {
