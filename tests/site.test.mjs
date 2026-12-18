@@ -119,6 +119,44 @@ test('links de WhatsApp têm número válido', () => {
   }
 });
 
+test('cada peça do catálogo tem botão de WhatsApp com a foto pública só no modal', async () => {
+  const match = html.match(/<script type="application\/json" id="catalog-data">([\s\S]*?)<\/script>/);
+  assert.ok(match, 'dados do catálogo não encontrados');
+  const catalog = JSON.parse(match[1]);
+  assert.equal(catalog.length, 15, 'esperava 15 peças no catálogo');
+
+  for (const item of catalog) {
+    assert.match(
+      item.whatsapp,
+      /^https:\/\/wa\.me\/\d{12,13}\?text=/,
+      `link de WhatsApp inválido em ${item.id}`,
+    );
+    const text = decodeURIComponent(item.whatsapp.split('?text=')[1] ?? '');
+    assert.ok(
+      text.startsWith(`Olá! Vi a peça ${item.name} no site e queria saber mais.`),
+      `modal de ${item.id} sem mensagem própria`,
+    );
+
+    const imageUrl = text.split(' ').pop();
+    assert.match(
+      imageUrl,
+      /^https:\/\/www\.ramoscountry\.com\.br\/_astro\/.+\.jpe?g$/,
+      `foto pública ausente ou inválida em ${item.id}: ${imageUrl}`,
+    );
+    assert.ok(
+      await exists(join(dist, decodeURIComponent(new URL(imageUrl).pathname))),
+      `foto do link não existe no build: ${imageUrl}`,
+    );
+  }
+
+  const productAnchors = anchors
+    .map((tag) => attrOf(tag, 'href'))
+    .filter((href) => href.startsWith('https://wa.me/'))
+    .map((href) => decodeURIComponent(href.split('?text=')[1] ?? ''))
+    .filter((text) => text.startsWith('Olá! Vi a peça'));
+  assert.equal(productAnchors.length, 0, 'o botão da peça deve ficar só no modal, não nos cartões');
+});
+
 test('todas as imagens têm src e atributo alt', async () => {
   for (const tag of images) {
     if (tag.includes('id="pd-image"')) continue;

@@ -3,11 +3,17 @@
 **Data da atualização:** 02/12/2026 (a auditoria original é de 01/12/2026)
 **Escopo:** página única (`/`), Astro 7.4.13 + Tailwind CSS 4.3.5. O React foi removido (não havia nenhum componente React).
 **Método da auditoria original:** detector do Impeccable, `perf.mjs` em 1440×900 e 390×844, capturas de tela, teste de interação e inspeção de código.
-**Testes automatizados:** `node --test tests/` (8 testes, todos passando). Eles verificam links, âncoras, `rel` dos links externos, número do WhatsApp, `alt` e existência dos arquivos do build.
+**Testes automatizados:** `node --test tests/` (13 testes, todos passando). Eles verificam links, âncoras, `rel` dos links externos, número do WhatsApp, `alt`, existência dos arquivos do build e, em cada peça, o botão de WhatsApp do modal com a foto pública.
 
 Este documento registra o estado atual. A auditoria original apontava 11 itens. Abaixo está o que mudou e o que continua pendente.
 
 ---
+
+## Ajuste de 18/12/2026 — botão de WhatsApp do modal com a foto da peça
+
+- **Escopo:** só o botão dentro do modal de detalhe (aberto ao clicar na foto). Ele abre o WhatsApp da loja com a mensagem da peça e o link público da foto (JPEG 960 px); o WhatsApp busca a imagem para a pré-visualização. Os cartões do catálogo não têm botão próprio. O anexo direto do arquivo não é possível via `wa.me`.
+- **Verificação:** `npm run build` passou; `node --test tests/` passou (13 testes, incluindo o teste que confere as 15 peças do modal, a mensagem, o link da foto pública existente no build e a ausência de botões de peça nos cartões). Conferência no Chrome headless em 375, 768 e 1280 px: modal abre com o link da peça, sem overflow horizontal e sem erros no console.
+- **Itens novos encontrados:** nenhum.
 
 ## Correções que a auditoria pedia e que já foram feitas
 

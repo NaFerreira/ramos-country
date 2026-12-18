@@ -1,7 +1,8 @@
 ---
 import { getImage } from 'astro:assets';
 import { products } from '../data/products';
-import { WHATSAPP_DEFAULT, WHATSAPP_NUMBER } from '../data/site';
+import { WHATSAPP_DEFAULT } from '../data/site';
+import { productWhatsappHref } from '../lib/product-whatsapp';
 
 const catalog = await Promise.all(
   products.map(async (product) => {
@@ -25,6 +26,7 @@ const catalog = await Promise.all(
       tag: product.tag,
       description: product.description,
       images,
+      whatsapp: await productWhatsappHref(product, Astro.url),
     };
   }),
 );
@@ -35,7 +37,6 @@ const catalog = await Promise.all(
 <dialog
   id="product-dialog"
   aria-labelledby="pd-name"
-  data-wa={WHATSAPP_NUMBER}
   class="m-auto w-[min(64rem,calc(100vw-2rem))] max-h-[90svh] overflow-y-auto rounded-lg bg-bg p-0 text-ink"
 >
   <div class="grid md:grid-cols-2">
@@ -99,6 +100,7 @@ const catalog = await Promise.all(
     tag: string;
     description: string;
     images: CatalogImage[];
+    whatsapp: string;
   };
 
   const dataElement = document.getElementById('catalog-data');
@@ -142,11 +144,7 @@ const catalog = await Promise.all(
     tag!.textContent = item.tag;
     description!.textContent = item.description;
 
-    if (whatsapp) {
-      const message = `Olá! Vi a peça ${item.name} no site e queria saber mais.`;
-      const number = dialog.dataset.wa ?? '';
-      whatsapp.href = `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
-    }
+    if (whatsapp) whatsapp.href = item.whatsapp;
 
     if (thumbs) {
       thumbs.innerHTML = '';
