@@ -2,7 +2,7 @@
 import { getImage } from 'astro:assets';
 import { products } from '../data/products';
 import { WHATSAPP_DEFAULT } from '../data/site';
-import { productWhatsappHref } from '../lib/product-whatsapp';
+import { productWhatsapp } from '../lib/product-whatsapp';
 
 const catalog = await Promise.all(
   products.map(async (product) => {
@@ -20,13 +20,16 @@ const catalog = await Promise.all(
       }),
     );
 
+    const share = await productWhatsapp(product, Astro.url);
+
     return {
       id: product.id,
       name: product.name,
       tag: product.tag,
       description: product.description,
       images,
-      whatsapp: await productWhatsappHref(product, Astro.url),
+      whatsapp: share.href,
+      photoUrl: share.photoUrl,
     };
   }),
 );
@@ -101,6 +104,7 @@ const catalog = await Promise.all(
     description: string;
     images: CatalogImage[];
     whatsapp: string;
+    photoUrl: string;
   };
 
   const dataElement = document.getElementById('catalog-data');
@@ -120,6 +124,36 @@ const catalog = await Promise.all(
   const closeButton = document.getElementById('pd-close');
 
   let lastTrigger: HTMLElement | null = null;
+  let currentItem: CatalogItem | null = null;
+
+  const canShareFile = (file: File) =>
+    typeof navigator.share === 'function' &&
+    typeof navigator.canShare === 'function' &&
+    navigator.canShare({ files: [file] });
+
+  // No celular, compartilha o arquivo da foto de verdade; sem suporte, o link wa.me segue normal.
+  const shareFiles = new Map<string, File>();
+  const preparingShare = new Set<string>();
+
+  const prepareShare = (item: CatalogItem) => {
+    if (shareFiles.has(item.id) || preparingShare.has(item.id)) return;
+    if (typeof navigator.share !== 'function' || typeof navigator.canShare !== 'function') return;
+
+    preparingShare.add(item.id);
+    fetch(item.photoUrl)
+      .then((response) => {
+        if (!response.ok) throw new Error(`Foto retornou ${response.status}`);
+        return response.blob();
+      })
+      .then((blob) => {
+        const file = new File([blob], `ramos-country-${item.id}.jpg`, {
+          type: blob.type || 'image/jpeg',
+        });
+        if (canShareFile(file)) shareFiles.set(item.id, file);
+      })
+      .catch(() => {})
+      .finally(() => preparingShare.delete(item.id));
+  };
 
   const showImage = (item: CatalogItem, index: number) => {
     const picture = item.images[index];
@@ -140,6 +174,8 @@ const catalog = await Promise.all(
     if (!item || !dialog) return;
 
     lastTrigger = trigger;
+    currentItem = item;
+    prepareShare(item);
     name!.textContent = item.name;
     tag!.textContent = item.tag;
     description!.textContent = item.description;
@@ -173,6 +209,26 @@ const catalog = await Promise.all(
 
     event.preventDefault();
     openProduct(link.dataset.product ?? '', link);
+  });
+
+  whatsapp?.addEventListener('click', (event) => {
+    const item = currentItem;
+    if (!item || event.button !== 0) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+    const file = shareFiles.get(item.id);
+    if (!file) return;
+
+    event.preventDefault();
+    navigator
+      .share({
+        files: [file],
+        text: `Olá! Vi a peça ${item.name} no site e queria saber mais.`,
+      })
+      .catch((error: unknown) => {
+        if (error instanceof DOMException && error.name === 'AbortError') return;
+        window.open(item.whatsapp, '_blank', 'noopener,noreferrer');
+      });
   });
 
   closeButton?.addEventListener('click', () => dialog?.close());

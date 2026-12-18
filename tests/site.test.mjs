@@ -143,11 +143,19 @@ test('cada peça do catálogo tem botão de WhatsApp com a foto pública só no 
       /^https:\/\/www\.ramoscountry\.com\.br\/_astro\/.+\.jpe?g$/,
       `foto pública ausente ou inválida em ${item.id}: ${imageUrl}`,
     );
+    assert.equal(
+      item.photoUrl,
+      imageUrl,
+      `foto do compartilhamento divergente em ${item.id}`,
+    );
     assert.ok(
       await exists(join(dist, decodeURIComponent(new URL(imageUrl).pathname))),
       `foto do link não existe no build: ${imageUrl}`,
     );
   }
+
+  assert.ok(html.includes('canShare'), 'script do modal sem compartilhamento de arquivo');
+  assert.ok(html.includes('navigator') && html.includes('.share('), 'script do modal sem navigator.share');
 
   const productAnchors = anchors
     .map((tag) => attrOf(tag, 'href'))
